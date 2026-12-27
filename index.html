@@ -15,21 +15,93 @@
       --muted: #a1a1aa;
       --border: #333333;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
-    header {
+
+    /* ===== 顶部吸顶导航栏 ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 152, 0, 0.15);
+      color: var(--accent);
+    }
+
+    /* ===== 页面主容器 ===== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    section, header {
+      scroll-margin-top: 84px;
+    }
+
+    /* ===== 1. Home (Hero) ===== */
+    .hero {
       background: linear-gradient(135deg, #1f1f1f 0%, #2a2115 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 36px 28px;
-      margin-bottom: 32px;
+      padding: 40px 30px;
+      margin-bottom: 44px;
     }
+
     .badge {
       display: inline-block;
       background: rgba(255, 152, 0, 0.15);
@@ -39,32 +111,73 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    h1 { font-size: 1.9rem; color: #fff; margin-bottom: 8px; word-break: break-word; }
-    .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
+
+    h1 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+      max-width: 780px;
+    }
+
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 22px;
     }
+
     .meta-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
     }
-    .meta-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .meta-value { font-size: 0.95rem; font-weight: 600; color: #fff; margin-top: 2px; }
-    section { margin-bottom: 40px; }
+
+    .meta-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    /* ===== 通用板块样式 ===== */
+    section {
+      margin-bottom: 48px;
+    }
+
     h2 {
       font-size: 1.45rem;
       color: var(--accent);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -72,22 +185,69 @@
       padding: 22px;
       margin-bottom: 20px;
     }
-    .card.highlight { border-color: var(--accent); }
+
+    .card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(255, 152, 0, 0.2);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
     }
-    .card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 .card, .grid-3 .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding-left: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card ul li {
+      margin-bottom: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
     .tag {
       background: var(--surface-light);
       color: #e4e4e7;
       font-size: 0.78rem;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 6px;
+      border: 1px solid #3a3a3a;
     }
+
     .video-wrap {
       position: relative;
       width: 100%;
@@ -98,17 +258,21 @@
       background: #000;
       margin-bottom: 14px;
     }
+
     .video-wrap iframe {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       border: 0;
     }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: auto;
     }
+
     .btn {
       display: inline-block;
       background: var(--accent);
@@ -120,7 +284,9 @@
       border-radius: 8px;
       transition: background 0.2s;
     }
+
     .btn:hover { background: var(--accent-hover); }
+
     .btn-outline {
       display: inline-block;
       background: transparent;
@@ -133,10 +299,12 @@
       border-radius: 8px;
       transition: border-color 0.2s, color 0.2s;
     }
+
     .btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
+
     code {
       background: var(--surface-light);
       padding: 2px 6px;
@@ -144,6 +312,7 @@
       font-size: 0.88em;
       color: #fcd34d;
     }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -151,18 +320,53 @@
       padding-top: 24px;
       border-top: 1px solid var(--border);
     }
+
     footer a {
       color: var(--accent);
       text-decoration: none;
     }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      .hero { padding: 28px 20px; }
+      .nav-links a { font-size: 0.82rem; padding: 5px 9px; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- 顶部吸顶导航栏：直接跳转各板块 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home">A214083 • LearnSphere</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#labs">Labs</a>
+        <a href="#project1">Project 1</a>
+        <a href="#project2">Project 2</a>
+        <a href="#skills">Skills</a>
+        <a href="#reflection">Reflection</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
-    <header>
+
+    <!-- 板块 1: Home -->
+    <header id="home" class="hero">
       <span class="badge">Mobile Application Development • e-Portfolio</span>
       <h1>A214083_ZhaoXinyu_DrNorizal_Project2</h1>
-      <p class="subtitle">LearnSphere — An Android Learning Companion Supporting SDG 4: Quality Education</p>
+      <p class="subtitle">
+        Welcome to my Mobile Application Development e-Portfolio. This site documents the incremental evolution of
+        <strong>LearnSphere</strong> — an Android learning companion built with Kotlin and Jetpack Compose supporting
+        <strong>UN SDG 4: Quality Education</strong>.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#labs">Explore Labs (1–5)</a>
+        <a class="btn-outline" href="#project1">View Project 1</a>
+        <a class="btn-outline" href="#project2">View Project 2</a>
+      </div>
       <div class="meta-grid">
         <div class="meta-item">
           <div class="meta-label">Student Name</div>
@@ -177,91 +381,53 @@
           <div class="meta-value">Dr. Norizal</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">SDG Theme</div>
+          <div class="meta-label">SDG Alignment</div>
           <div class="meta-value">SDG 4: Quality Education</div>
         </div>
       </div>
     </header>
 
-    <section>
-      <h2>Project Overview &amp; SDG Alignment</h2>
-      <div class="card">
-        <p>
-          <strong>LearnSphere</strong> is a mobile learning application built with Kotlin and Jetpack Compose,
-          aligned with <strong>UN Sustainable Development Goal 4 (Quality Education)</strong>. Across the semester,
-          the application evolved from a static dark-themed UI layout into a 7-screen study platform featuring
-          offline flashcard persistence (Room Database), live online word lookup (Free Dictionary Web API via Retrofit),
-          real-time community card sharing (Firebase Firestore), and interactive shake-to-quiz revision using the
-          device's Accelerometer sensor.
-        </p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Project 2 (Final Submission)</h2>
-      <div class="card highlight">
-        <h3>LearnSphere — Web API, Firebase Cloud &amp; Accelerometer Integration</h3>
-        <div class="tags">
-          <span class="tag">Kotlin</span>
-          <span class="tag">Jetpack Compose</span>
-          <span class="tag">Room Database</span>
-          <span class="tag">Retrofit + Gson</span>
-          <span class="tag">Firebase Firestore</span>
-          <span class="tag">Accelerometer Sensor</span>
+    <!-- 板块 2: About -->
+    <section id="about">
+      <h2>About &amp; SDG Alignment</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>About Me</h3>
+          <p>
+            I am <strong>Zhao Xinyu (A214083)</strong>, a student at <strong>Universiti Kebangsaan Malaysia (UKM)</strong>.
+            Throughout this Mobile Application Development course under Dr. Norizal, I progressed from designing static
+            Compose layouts to engineering full-stack Android features combining local databases, RESTful Web APIs,
+            cloud synchronization, and device hardware sensors.
+          </p>
         </div>
-        <p>
-          Expanded the 5-screen Lab 5 application into 7 screens by integrating three new modules:
-          (1) <strong>Live Dictionary</strong> powered by Retrofit and the Free Dictionary API with one-tap local or cloud saving;
-          (2) <strong>Community Hub</strong> backed by Firebase Firestore with real-time snapshot synchronization; and
-          (3) <strong>Shake-to-Quiz</strong> using Android's hardware accelerometer with lifecycle-safe registration via <code>DisposableEffect</code>.
-        </p>
-        <div class="video-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/lORQ4V0jgpQ"
-            title="Project 2 VSR"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="actions">
-          <a class="btn" href="https://github.com/zhao-2005428/A214083_ZhaoXinyu_DrNorizal_Project2" target="_blank" rel="noopener">View Project 2 on GitHub</a>
-          <a class="btn-outline" href="https://youtu.be/lORQ4V0jgpQ" target="_blank" rel="noopener">Watch on YouTube</a>
+        <div class="card">
+          <h3>LearnSphere &amp; SDG 4 (Quality Education)</h3>
+          <p>
+            <strong>LearnSphere</strong> supports inclusive and equitable learning by letting students create personal
+            flashcards for offline study (Room), look up live English definitions online (Free Dictionary API),
+            share study cards with peers in real time (Firebase Firestore), and revise actively via shake-to-quiz
+            interaction (Accelerometer).
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Project 1 -->
-    <section>
-      <h2>Project 1</h2>
-      <div class="card">
-        <h3>Project 1 — LearnSphere Prototype &amp; Core Flows</h3>
-        <p>
-          Consolidated early UI design, interactive input handling, and core user journeys into a cohesive Android
-          application prototype for vocabulary and study card management.
-        </p>
-        <div class="video-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/sjZ_cBDMTi4"
-            title="Project 1 VSR"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="actions">
-          <a class="btn" href="https://github.com/zhao-2005428/Project1" target="_blank" rel="noopener">View Project 1 on GitHub</a>
-          <a class="btn-outline" href="https://youtu.be/sjZ_cBDMTi4" target="_blank" rel="noopener">Watch on YouTube</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lab 1 - Lab 5 -->
-    <section>
+    <!-- 板块 3: Labs (Lab 1 – Lab 5，先 Lab 后 Project) -->
+    <section id="labs">
       <h2>Weekly Lab Exercises (Lab 1 – Lab 5)</h2>
+      <p class="section-desc">
+        Step-by-step progression building the LearnSphere interface, interactivity, navigation, ViewModel state, and Room local persistence.
+      </p>
       <div class="grid-2">
 
         <div class="card">
           <h3>Lab 1 — Static UI Layout in Jetpack Compose</h3>
-          <p>Designed the foundational LearnSphere dark-mode interface using Columns, Rows, custom cards, subject grids, and bottom navigation visuals.</p>
+          <div class="tags">
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Dark UI</span>
+            <span class="tag">Layout</span>
+          </div>
+          <p>Designed the foundational LearnSphere dark-mode interface using Columns, Rows, custom wide cards, subject grids, and bottom navigation visuals.</p>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/ijTq41vvtE4"
@@ -278,6 +444,11 @@
 
         <div class="card">
           <h3>Lab 2 — Interactive Input &amp; Validation</h3>
+          <div class="tags">
+            <span class="tag">State</span>
+            <span class="tag">TextField</span>
+            <span class="tag">Validation</span>
+          </div>
           <p>Added Compose state management, an interactive search bar with button triggers, blank-input validation error alerts, and dynamic search feedback.</p>
           <div class="video-wrap">
             <iframe
@@ -294,7 +465,11 @@
         </div>
 
         <div class="card">
-          <h3>Lab 3 — Multi-Screen Navigation &amp; Interactive Components</h3>
+          <h3>Lab 3 — Multi-Screen Navigation</h3>
+          <div class="tags">
+            <span class="tag">Navigation Compose</span>
+            <span class="tag">Multi-Screen</span>
+          </div>
           <p>Implemented structured multi-screen navigation and interactive UI flows across LearnSphere study modules.</p>
           <div class="video-wrap">
             <iframe
@@ -311,7 +486,11 @@
         </div>
 
         <div class="card">
-          <h3>Lab 4 — State Management &amp; Architecture</h3>
+          <h3>Lab 4 — State Management &amp; ViewModel</h3>
+          <div class="tags">
+            <span class="tag">ViewModel</span>
+            <span class="tag">StateFlow</span>
+          </div>
           <p>Refactored application state with ViewModel and reactive UI updates to support creating, browsing, and managing study cards cleanly.</p>
           <div class="video-wrap">
             <iframe
@@ -329,6 +508,11 @@
 
         <div class="card">
           <h3>Lab 5 — Local Persistence with Room Database</h3>
+          <div class="tags">
+            <span class="tag">Room Database</span>
+            <span class="tag">KSP</span>
+            <span class="tag">Offline CRUD</span>
+          </div>
           <p>Integrated Room (Entity, DAO, Database) with KSP to persist user-created vocabulary cards offline across all five core screens.</p>
           <div class="video-wrap">
             <iframe
@@ -347,18 +531,142 @@
       </div>
     </section>
 
-    <section>
-      <h2>Reflection &amp; Key Takeaways</h2>
+    <!-- 板块 4: Project 1 (Project 1 在前) -->
+    <section id="project1">
+      <h2>Project 1</h2>
       <div class="card">
+        <h3>Project 1 — LearnSphere Prototype &amp; Core Study Flows</h3>
+        <div class="tags">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Interactive UI</span>
+          <span class="tag">Navigation</span>
+        </div>
         <p>
-          Developing LearnSphere incrementally from Lab 1 to Project 2 gave me hands-on experience with the full
-          Android development lifecycle. Separating local persistence (Room) from real-time cloud sharing (Firebase
-          Firestore) clarified how offline-first mobile apps balance reliability and collaboration. Key technical
-          challenges included aligning package names and Gradle plugins for Firebase, handling asynchronous network
-          errors safely in coroutines, and properly unregistering the hardware accelerometer inside
-          <code>DisposableEffect</code> to prevent battery drain. Overall, this project strengthened my confidence in
-          building complete, production-structured Android applications.
+          Consolidated early UI design, interactive input handling, subject browsing, and core flashcard management
+          user journeys into a cohesive Android application prototype aligned with SDG 4.
         </p>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/sjZ_cBDMTi4"
+            title="Project 1 VSR"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://github.com/zhao-2005428/Project1" target="_blank" rel="noopener">View Project 1 on GitHub</a>
+          <a class="btn-outline" href="https://youtu.be/sjZ_cBDMTi4" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 5: Project 2 (Project 2 在后，Final 重点展示) -->
+    <section id="project2">
+      <h2>Project 2 (Final Submission)</h2>
+      <div class="card highlight">
+        <h3>LearnSphere — Web API, Firebase Cloud &amp; Accelerometer Integration</h3>
+        <div class="tags">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Room Database</span>
+          <span class="tag">Retrofit + Gson</span>
+          <span class="tag">Firebase Firestore</span>
+          <span class="tag">Accelerometer Sensor</span>
+        </div>
+        <p>
+          Expanded the 5-screen Lab 5 foundation into a 7-screen production-structured app by integrating three major modules:
+        </p>
+        <ul>
+          <li><strong>Live Dictionary (Web API):</strong> Uses Retrofit &amp; Gson to fetch live phonetics and definitions from the Free Dictionary API, with one-tap saving to local Room DB or Firebase Cloud.</li>
+          <li><strong>Community Hub (Firebase Firestore):</strong> Uploads study cards to Firestore and uses a real-time snapshot listener to sync shared learning cards across users automatically.</li>
+          <li><strong>Shake-to-Quiz (Accelerometer Sensor):</strong> Displays live X/Y/Z accelerometer readings and detects shake spikes to randomly pick a flashcard for quick revision, managed safely inside <code>DisposableEffect</code>.</li>
+        </ul>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/lORQ4V0jgpQ"
+            title="Project 2 VSR"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://github.com/zhao-2005428/A214083_ZhaoXinyu_DrNorizal_Project2" target="_blank" rel="noopener">View Project 2 on GitHub</a>
+          <a class="btn-outline" href="https://youtu.be/lORQ4V0jgpQ" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 6: Skills -->
+    <section id="skills">
+      <h2>Technical Skills &amp; Stack</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>UI &amp; Architecture</h3>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Material 3</span>
+            <span class="tag">Navigation Compose</span>
+            <span class="tag">MVVM / StateFlow</span>
+          </div>
+          <p>Built modular, responsive multi-screen dark UIs with reactive state hoisting and ViewModel lifecycle management.</p>
+        </div>
+
+        <div class="card">
+          <h3>Local &amp; Cloud Data</h3>
+          <div class="tags">
+            <span class="tag">Room Database</span>
+            <span class="tag">SQLite / KSP</span>
+            <span class="tag">Firebase Firestore</span>
+            <span class="tag">Snapshot Listener</span>
+          </div>
+          <p>Combined offline-first local SQLite persistence with real-time cloud synchronization for collaborative learning.</p>
+        </div>
+
+        <div class="card">
+          <h3>Web API, Sensors &amp; Tools</h3>
+          <div class="tags">
+            <span class="tag">Retrofit 2</span>
+            <span class="tag">Gson</span>
+            <span class="tag">Coroutines</span>
+            <span class="tag">SensorManager</span>
+            <span class="tag">Git &amp; GitHub Pages</span>
+          </div>
+          <p>Integrated RESTful JSON APIs with safe error handling, hardware accelerometer listeners, and Git-based deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块 7: Reflection -->
+    <section id="reflection">
+      <h2>Reflection &amp; Key Takeaways</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>What I Learned</h3>
+          <p>
+            Developing LearnSphere from Lab 1 to Project 2 gave me practical experience across the full Android lifecycle.
+            Combining Room with Firebase Firestore showed how mobile apps balance reliable offline access with real-time
+            cloud collaboration.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Challenges Overcome</h3>
+          <p>
+            Key hurdles included aligning package names and Gradle plugins for Firebase, catching asynchronous Retrofit
+            network exceptions safely inside coroutines, and properly unregistering the accelerometer inside
+            <code>DisposableEffect</code> to avoid battery drain.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Future Improvements</h3>
+          <p>
+            Next steps for LearnSphere include adding Firebase Authentication for personalized user profiles, spaced
+            repetition scheduling for vocabulary cards, and text-to-speech pronunciation to further strengthen SDG 4 impact.
+          </p>
+        </div>
       </div>
     </section>
 
