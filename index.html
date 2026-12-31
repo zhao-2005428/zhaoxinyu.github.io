@@ -277,6 +277,75 @@
     .problem-box .box-title { color: var(--info); }
     .reflection-box .box-title { color: var(--accent); }
 
+    /* ===== 卡片内嵌截图与视频小标题 ===== */
+    .media-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .screenshot-card {
+      background: #161616;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+
+    .screenshot-grid .screenshot-card {
+      margin-bottom: 0;
+    }
+
+    .screenshot-card a {
+      display: block;
+      background: #0d0d0d;
+      text-align: center;
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      display: block;
+      padding: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .screenshot-card.featured img {
+      height: 360px;
+    }
+
+    .screenshot-card a:hover img {
+      transform: scale(1.03);
+    }
+
+    .screenshot-card figcaption {
+      padding: 10px 13px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .screenshot-card figcaption strong {
+      display: block;
+      color: #fff;
+      font-size: 0.87rem;
+      margin-bottom: 2px;
+    }
+
     .video-wrap {
       position: relative;
       width: 100%;
@@ -293,66 +362,6 @@
       top: 0; left: 0;
       width: 100%; height: 100%;
       border: 0;
-    }
-
-    /* ===== 应用截图画廊 ===== */
-    .screenshot-group-title {
-      font-size: 1.08rem;
-      color: #fff;
-      border-left: 4px solid var(--accent);
-      padding-left: 10px;
-      margin: 26px 0 12px;
-    }
-
-    .screenshot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .screenshot-grid.cols-1 {
-      max-width: 280px;
-    }
-
-    .screenshot-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .screenshot-card a {
-      display: block;
-      background: #0d0d0d;
-    }
-
-    .screenshot-card img {
-      width: 100%;
-      height: 320px;
-      object-fit: contain;
-      display: block;
-      padding: 8px;
-      transition: transform 0.2s ease;
-    }
-
-    .screenshot-card a:hover img {
-      transform: scale(1.03);
-    }
-
-    .screenshot-card figcaption {
-      padding: 12px 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .screenshot-card figcaption strong {
-      display: block;
-      color: #fff;
-      font-size: 0.88rem;
-      margin-bottom: 3px;
     }
 
     /* ===== Resources 链接样式 ===== */
@@ -459,7 +468,6 @@
         <a href="#labs">Labs</a>
         <a href="#project1">Project 1</a>
         <a href="#project2">Project 2</a>
-        <a href="#screenshots">Screenshots</a>
         <a href="#skills">Skills</a>
         <a href="#reflection">Reflection</a>
         <a href="#resources">Resources</a>
@@ -482,7 +490,7 @@
         <a class="btn" href="#labs">Explore Labs (1–5)</a>
         <a class="btn-outline" href="#project1">View Project 1</a>
         <a class="btn-outline" href="#project2">View Project 2</a>
-        <a class="btn-outline" href="#screenshots">App Screenshots</a>
+        <a class="btn-outline" href="#resources">Resources</a>
       </div>
       <div class="meta-grid">
         <div class="meta-item">
@@ -529,14 +537,15 @@
       </div>
     </section>
 
-    <!-- 板块 3: Labs (Lab 1 – Lab 5，每个 Lab 均含独立 Reflection) -->
+    <!-- 板块 3: Labs (Lab 1 – Lab 5，截图放在视频之前 + 独立 Reflection) -->
     <section id="labs">
       <h2>Weekly Lab Exercises (Lab 1 – Lab 5)</h2>
       <p class="section-desc">
-        Step-by-step progression building the LearnSphere interface, interactivity, navigation, ViewModel state, and Room local persistence, each paired with a specific technical reflection.
+        Step-by-step progression building the LearnSphere interface, interactivity, navigation, ViewModel state, and Room local persistence. Each lab includes a labelled app screenshot (click to enlarge), a video screen recording (VSR), and a specific reflection.
       </p>
       <div class="grid-2">
 
+        <!-- Lab 1 -->
         <div class="card">
           <h3>Lab 1 — Static UI Layout in Jetpack Compose</h3>
           <div class="tags">
@@ -545,6 +554,19 @@
             <span class="tag">Layout</span>
           </div>
           <p>Designed the foundational LearnSphere dark-mode interface using Columns, Rows, custom wide cards, subject grids, and bottom navigation visuals.</p>
+
+          <div class="media-label">App Screenshot</div>
+          <figure class="screenshot-card">
+            <a href="lab1.png" target="_blank" rel="noopener">
+              <img src="lab1.png" alt="Lab 1 Static UI Layout" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 1: Lab 1 — Static Dark UI</strong>
+              Foundational Jetpack Compose dark-mode layout with subject cards and navigation bar visuals.
+            </figcaption>
+          </figure>
+
+          <div class="media-label">Video Demo (VSR)</div>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/ijTq41vvtE4"
@@ -553,16 +575,19 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
           </div>
+
           <div class="reflection-box">
             <span class="box-title">Lab 1 Reflection</span>
             Translating my wireframe into Jetpack Compose showed how composable hierarchy (<code>Column</code>, <code>Row</code>, and <code>Modifier</code> order) directly affects spacing and alignment. Adjusting padding and dark-surface contrast helped keep cards legible on smaller mobile screens without visual clutter.
           </div>
+
           <div class="actions">
             <a class="btn" href="https://github.com/zhao-2005428/A214083_ZHAOXINYU_DrNorizal_Lab1" target="_blank" rel="noopener">Lab 1 GitHub</a>
             <a class="btn-outline" href="https://youtu.be/ijTq41vvtE4" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
 
+        <!-- Lab 2 -->
         <div class="card">
           <h3>Lab 2 — Interactive Input &amp; Validation</h3>
           <div class="tags">
@@ -571,6 +596,19 @@
             <span class="tag">Validation</span>
           </div>
           <p>Added Compose state management, an interactive search bar with button triggers, blank-input validation error alerts, and dynamic search feedback.</p>
+
+          <div class="media-label">App Screenshot</div>
+          <figure class="screenshot-card">
+            <a href="lab2.png" target="_blank" rel="noopener">
+              <img src="lab2.png" alt="Lab 2 Interactive Input and Validation" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 2: Lab 2 — Input &amp; Validation</strong>
+              Interactive search bar state handling with blank-input alert validation and search feedback.
+            </figcaption>
+          </figure>
+
+          <div class="media-label">Video Demo (VSR)</div>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/tgg3uEh6oxY"
@@ -579,16 +617,19 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
           </div>
+
           <div class="reflection-box">
             <span class="box-title">Lab 2 Reflection</span>
             Using <code>remember</code> and <code>mutableStateOf</code> clarified how Compose recomposes UI automatically whenever input state changes. Adding blank-input validation guards taught me to handle invalid user input defensively before updating the search feedback display.
           </div>
+
           <div class="actions">
             <a class="btn" href="https://github.com/zhao-2005428/A214083_ZHAOXINYU_DrNorizal_Lab2" target="_blank" rel="noopener">Lab 2 GitHub</a>
             <a class="btn-outline" href="https://youtu.be/tgg3uEh6oxY" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
 
+        <!-- Lab 3 -->
         <div class="card">
           <h3>Lab 3 — Multi-Screen Navigation</h3>
           <div class="tags">
@@ -596,6 +637,19 @@
             <span class="tag">Multi-Screen</span>
           </div>
           <p>Implemented structured multi-screen navigation and interactive UI flows across LearnSphere study modules.</p>
+
+          <div class="media-label">App Screenshot</div>
+          <figure class="screenshot-card">
+            <a href="lab3.png" target="_blank" rel="noopener">
+              <img src="lab3.png" alt="Lab 3 Multi-Screen Navigation" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 3: Lab 3 — Multi-Screen Navigation</strong>
+              Navigation Compose routes connecting LearnSphere study modules cleanly.
+            </figcaption>
+          </figure>
+
+          <div class="media-label">Video Demo (VSR)</div>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/qe9-IpXvn4c"
@@ -604,16 +658,19 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
           </div>
+
           <div class="reflection-box">
             <span class="box-title">Lab 3 Reflection</span>
             Setting up <code>NavHost</code> and named routes made moving between LearnSphere screens much cleaner than swapping UI flags manually. I also learned to manage the back stack carefully so pressing back returns users to the expected screen without stacking duplicate destinations.
           </div>
+
           <div class="actions">
             <a class="btn" href="https://github.com/zhao-2005428/A214083_ZhaoXinyu_DrNorizal_Lab3" target="_blank" rel="noopener">Lab 3 GitHub</a>
             <a class="btn-outline" href="https://youtu.be/qe9-IpXvn4c" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
 
+        <!-- Lab 4 -->
         <div class="card">
           <h3>Lab 4 — State Management &amp; ViewModel</h3>
           <div class="tags">
@@ -621,6 +678,19 @@
             <span class="tag">StateFlow</span>
           </div>
           <p>Refactored application state with ViewModel and reactive UI updates to support creating, browsing, and managing study cards cleanly.</p>
+
+          <div class="media-label">App Screenshot</div>
+          <figure class="screenshot-card">
+            <a href="lab4.png" target="_blank" rel="noopener">
+              <img src="lab4.png" alt="Lab 4 ViewModel State Management" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 4: Lab 4 — ViewModel &amp; StateFlow</strong>
+              Reactive study card management refactored with ViewModel state architecture.
+            </figcaption>
+          </figure>
+
+          <div class="media-label">Video Demo (VSR)</div>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/8THfVRG1dmM"
@@ -629,16 +699,19 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
           </div>
+
           <div class="reflection-box">
             <span class="box-title">Lab 4 Reflection</span>
             Hoisting study-card state into <code>LearnSphereViewModel</code> with <code>StateFlow</code> decoupled UI rendering from data updates and prevented state loss on configuration changes. Troubleshooting AndroidX lifecycle dependencies in Gradle also showed me why matching library versions matters.
           </div>
+
           <div class="actions">
             <a class="btn" href="https://github.com/zhao-2005428/A214083_ZhaoXinyu_DrNorizal_Lab4" target="_blank" rel="noopener">Lab 4 GitHub</a>
             <a class="btn-outline" href="https://youtu.be/8THfVRG1dmM" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
 
+        <!-- Lab 5 -->
         <div class="card">
           <h3>Lab 5 — Local Persistence with Room Database</h3>
           <div class="tags">
@@ -647,6 +720,19 @@
             <span class="tag">Offline CRUD</span>
           </div>
           <p>Integrated Room (Entity, DAO, Database) with KSP to persist user-created vocabulary cards offline across all five core screens.</p>
+
+          <div class="media-label">App Screenshot</div>
+          <figure class="screenshot-card">
+            <a href="lab5.png" target="_blank" rel="noopener">
+              <img src="lab5.png" alt="Lab 5 Room Database Persistence" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 5: Lab 5 — Room Local Persistence</strong>
+              Offline CRUD vocabulary cards saved locally using Room (Entity, DAO, Database) and KSP.
+            </figcaption>
+          </figure>
+
+          <div class="media-label">Video Demo (VSR)</div>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/8oLl6wyMqHA"
@@ -655,10 +741,12 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
           </div>
+
           <div class="reflection-box">
             <span class="box-title">Lab 5 Reflection</span>
             Replacing in-memory lists with Room (<code>@Entity</code>, <code>@Dao</code>, and <code>Flow</code> queries) turned LearnSphere into a usable offline study tool whose cards survive app restarts. Configuring KSP taught me how compile-time code generation catches SQL and schema issues early.
           </div>
+
           <div class="actions">
             <a class="btn" href="https://github.com/zhao-2005428/A214083_ZhaoXinyu_DrNorizal_Lab5" target="_blank" rel="noopener">Lab 5 GitHub</a>
             <a class="btn-outline" href="https://youtu.be/8oLl6wyMqHA" target="_blank" rel="noopener">YouTube</a>
@@ -668,7 +756,7 @@
       </div>
     </section>
 
-    <!-- 板块 4: Project 1（含独立 Problem Statement 与 Reflection） -->
+    <!-- 板块 4: Project 1（Problem Statement + 截图在视频之前 + Reflection） -->
     <section id="project1">
       <h2>Project 1</h2>
       <div class="card">
@@ -689,6 +777,19 @@
           Consolidated early UI design, interactive input handling, subject browsing, and core flashcard management
           user journeys into a cohesive Android application prototype aligned with SDG 4.
         </p>
+
+        <div class="media-label">App Screenshot (Click to Enlarge)</div>
+        <figure class="screenshot-card featured">
+          <a href="project1_cards.png" target="_blank" rel="noopener">
+            <img src="project1_cards.png" alt="Project 1 Flashcard Study Flow" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>Figure 6: Project 1 — Core Study Flow</strong>
+            Integrated flashcard browsing and interactive study workflow aligned with UN SDG 4.
+          </figcaption>
+        </figure>
+
+        <div class="media-label">Video Demo (VSR)</div>
         <div class="video-wrap">
           <iframe
             src="https://www.youtube.com/embed/sjZ_cBDMTi4"
@@ -710,7 +811,7 @@
       </div>
     </section>
 
-    <!-- 板块 5: Project 2（含独立 Problem Statement 与 Reflection） -->
+    <!-- 板块 5: Project 2（Problem Statement + 4 张截图在视频之前 + Reflection） -->
     <section id="project2">
       <h2>Project 2 (Final Submission)</h2>
       <div class="card highlight">
@@ -737,6 +838,51 @@
           <li><strong>Community Hub (Firebase Firestore):</strong> Uploads study cards to Firestore and uses a real-time snapshot listener to sync shared learning cards across users automatically.</li>
           <li><strong>Shake-to-Quiz (Accelerometer Sensor):</strong> Displays live X/Y/Z accelerometer readings and detects shake spikes to randomly pick a flashcard for quick revision, managed safely inside <code>DisposableEffect</code>.</li>
         </ul>
+
+        <div class="media-label">App Screenshots (Click Any Image to Enlarge)</div>
+        <div class="screenshot-grid">
+          <figure class="screenshot-card">
+            <a href="home.png" target="_blank" rel="noopener">
+              <img src="home.png" alt="Project 2 Home Dashboard and Flashcards" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 7: Home &amp; Flashcards</strong>
+              Final dark-mode dashboard displaying saved study cards persisted offline via Room Database.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <a href="dictionary.png" target="_blank" rel="noopener">
+              <img src="dictionary.png" alt="Project 2 Live Dictionary Web API Screen" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 8: Live Dictionary</strong>
+              Fetches live English phonetics and definitions via Retrofit HTTP <code>GET</code> from Free Dictionary API.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <a href="community.png" target="_blank" rel="noopener">
+              <img src="community.png" alt="Project 2 Community Hub Firebase Firestore Screen" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 9: Community Hub</strong>
+              Real-time peer-shared flashcards synchronized automatically with Cloud Firestore snapshot listeners.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <a href="shake_quiz.png" target="_blank" rel="noopener">
+              <img src="shake_quiz.png" alt="Project 2 Shake-to-Quiz Accelerometer Sensor Screen" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Figure 10: Shake-to-Quiz</strong>
+              Live X/Y/Z axis telemetry from <code>SensorManager</code> triggering random flashcard revision on shake.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="media-label">Video Demo (VSR)</div>
         <div class="video-wrap">
           <iframe
             src="https://www.youtube.com/embed/lORQ4V0jgpQ"
@@ -758,124 +904,7 @@
       </div>
     </section>
 
-    <!-- 板块 6: Labelled App Screenshots（Lab 1–5 + Project 1 仅保留 project1_cards.png + Project 2） -->
-    <section id="screenshots">
-      <h2>Labelled App Screenshots (Labs &amp; Projects)</h2>
-      <p class="section-desc">
-        Visual progression of LearnSphere across all weekly labs, Project 1, and Project 2. Click any screenshot to open the full-size image.
-      </p>
-
-      <h3 class="screenshot-group-title">Weekly Labs (Lab 1 – Lab 5)</h3>
-      <div class="screenshot-grid">
-        <figure class="screenshot-card">
-          <a href="lab1.png" target="_blank" rel="noopener">
-            <img src="lab1.png" alt="Lab 1 Static UI Layout" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 1: Lab 1 — Static Dark UI</strong>
-            Foundational Jetpack Compose dark-mode layout with subject cards and navigation bar visuals.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="lab2.png" target="_blank" rel="noopener">
-            <img src="lab2.png" alt="Lab 2 Interactive Input and Validation" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 2: Lab 2 — Input &amp; Validation</strong>
-            Interactive search bar state handling with blank-input alert validation and search feedback.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="lab3.png" target="_blank" rel="noopener">
-            <img src="lab3.png" alt="Lab 3 Multi-Screen Navigation" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 3: Lab 3 — Multi-Screen Navigation</strong>
-            Navigation Compose routes connecting LearnSphere study modules cleanly.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="lab4.png" target="_blank" rel="noopener">
-            <img src="lab4.png" alt="Lab 4 ViewModel State Management" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 4: Lab 4 — ViewModel &amp; StateFlow</strong>
-            Reactive study card management refactored with ViewModel state architecture.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="lab5.png" target="_blank" rel="noopener">
-            <img src="lab5.png" alt="Lab 5 Room Database Persistence" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 5: Lab 5 — Room Local Persistence</strong>
-            Offline CRUD vocabulary cards saved locally using Room (Entity, DAO, Database) and KSP.
-          </figcaption>
-        </figure>
-      </div>
-
-      <h3 class="screenshot-group-title">Project 1 — Core Prototype</h3>
-      <div class="screenshot-grid cols-1">
-        <figure class="screenshot-card">
-          <a href="project1_cards.png" target="_blank" rel="noopener">
-            <img src="project1_cards.png" alt="Project 1 Flashcard Study Flow" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 6: Project 1 — Core Study Flow</strong>
-            Integrated flashcard browsing and interactive study workflow aligned with UN SDG 4.
-          </figcaption>
-        </figure>
-      </div>
-
-      <h3 class="screenshot-group-title">Project 2 — Final Submission</h3>
-      <div class="screenshot-grid">
-        <figure class="screenshot-card">
-          <a href="home.png" target="_blank" rel="noopener">
-            <img src="home.png" alt="Project 2 Home Dashboard and Flashcards" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 7: Project 2 — Home &amp; Flashcards</strong>
-            Final dark-mode dashboard displaying saved study cards persisted offline via Room Database.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="dictionary.png" target="_blank" rel="noopener">
-            <img src="dictionary.png" alt="Project 2 Live Dictionary Web API Screen" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 8: Project 2 — Live Dictionary</strong>
-            Fetches live English phonetics and definitions via Retrofit HTTP <code>GET</code> from Free Dictionary API.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="community.png" target="_blank" rel="noopener">
-            <img src="community.png" alt="Project 2 Community Hub Firebase Firestore Screen" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 9: Project 2 — Community Hub</strong>
-            Real-time peer-shared flashcards synchronized automatically with Cloud Firestore snapshot listeners.
-          </figcaption>
-        </figure>
-
-        <figure class="screenshot-card">
-          <a href="shake_quiz.png" target="_blank" rel="noopener">
-            <img src="shake_quiz.png" alt="Project 2 Shake-to-Quiz Accelerometer Sensor Screen" loading="lazy" />
-          </a>
-          <figcaption>
-            <strong>Figure 10: Project 2 — Shake-to-Quiz</strong>
-            Live X/Y/Z axis telemetry from <code>SensorManager</code> triggering random flashcard revision on shake.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 板块 7: Skills -->
+    <!-- 板块 6: Skills -->
     <section id="skills">
       <h2>Technical Skills &amp; Stack</h2>
       <div class="grid-3">
@@ -916,7 +945,7 @@
       </div>
     </section>
 
-    <!-- 板块 8: Overall Reflection Summary（保留整体总结板块） -->
+    <!-- 板块 7: Overall Reflection Summary（保留整体总结板块） -->
     <section id="reflection">
       <h2>Overall Reflection &amp; Key Takeaways</h2>
       <p class="section-desc">
@@ -954,7 +983,7 @@
       </div>
     </section>
 
-    <!-- 板块 9: Resources -->
+    <!-- 板块 8: Resources -->
     <section id="resources">
       <h2>Resources &amp; References</h2>
       <p class="section-desc">
@@ -1005,7 +1034,7 @@
 
     <footer>
       &copy; 2026 Zhao Xinyu (A214083) • Universiti Kebangsaan Malaysia (UKM) •
-      <a href="https://github.com/zhao-2005428/zhaoxinyu.github.io" target="_blank" rel="noopener">e-Portfolio Repository</a>
+      <a href="https://github.com/zhao-2005428" target="_blank" rel="noopener">GitHub Repositories</a>
     </footer>
   </div>
 </body>
